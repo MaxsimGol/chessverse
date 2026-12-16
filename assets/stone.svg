@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <filter id="stone" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".024 .04" numOctaves="5" seed="22"/>
+    <feColorMatrix values="2 0 0 0 -.5  2 0 0 0 -.5  2 0 0 0 -.5  0 0 0 0 1"/>
+  </filter>
+  <path fill="#888" filter="url(#stone)" d="M0 0h800v800H0Z"/>
+</svg>

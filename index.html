@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#102b24" />
+    <link rel="icon" type="image/svg+xml" href="./assets/knight.svg" />
+    <title>Chessverse · Зачарованный лес</title>
+    <script type="module" crossorigin src="./assets/index-vBYgSCeb.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-Ciw2-SQe.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-webgl-8KkbFTM6.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BvmZcw8l.css">
+  </head>
+  <body>
+    <header>
+      <h1><img src="./assets/knight.svg" alt="" />Chessverse</h1>
+      <div class="tools">
+        <button id="history" type="button" aria-label="Меню и журнал партии" title="Меню и журнал партии" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 3.5h13V21H6a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2ZM4 19a2 2 0 0 1 2-2h13M8 8h7m-7 4h4"/>
+          </svg>
+        </button>
+        <button id="flip" type="button" aria-label="Перевернуть доску" title="Перевернуть доску">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.5 6.3v5h-5m5 0a8.6 8.6 0 0 0-15-5M3.5 17.7v-5h5m-5 0a8.6 8.6 0 0 0 15 5"/>
+          </svg>
+        </button>
+        <button id="fullscreen" type="button" aria-label="На весь экран" title="На весь экран" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="expand" d="M8.5 3.5h-5v5m12-5h5v5m0 7v5h-5m-7 0h-5v-5"/>
+            <path class="shrink" d="M3.5 8.5h5v-5m7 0v5h5m0 7h-5v5m-7 0v-5h-5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <div id="lobby">
+        <button id="online" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9" cy="7" r="3.5"/>
+            <path d="M2 20v-2a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v2M19 6v7m-3.5-3.5h7"/>
+          </svg>
+          <span>Создать партию</span>
+        </button>
+        <button id="another" type="button" hidden>Создать партию</button>
+      </div>
+      <div id="opponent" class="player" hidden>
+        <bdi></bdi>
+        <span id="connection"></span>
+      </div>
+      <div class="frame">
+        <div class="files" aria-hidden="true"></div>
+        <div class="ranks" aria-hidden="true"></div>
+        <div class="stage">
+          <div id="surface" aria-hidden="true"></div>
+          <div id="board" role="group" aria-label="Шахматная доска"></div>
+        </div>
+        <div class="ranks" aria-hidden="true"></div>
+        <div class="files" aria-hidden="true"></div>
+      </div>
+      <div class="status">
+        <div id="self" class="player" hidden><bdi></bdi></div>
+        <output id="selection" aria-live="polite"></output>
+        <button id="rematch" type="button" hidden>Реванш</button>
+        <button id="finish" type="button" hidden>Завершить</button>
+      </div>
+    </main>
+    <dialog id="room-dialog" aria-labelledby="room-title" aria-describedby="room-note">
+      <div class="room-emblem" aria-hidden="true"><img src="./assets/knight.svg" alt=""/></div>
+      <h2 id="room-title">Игра по ссылке</h2>
+      <p id="room-note"></p>
+      <form id="room-form">
+        <label for="player-name">Ваше имя</label>
+        <input id="player-name" maxlength="24" required autocomplete="nickname" spellcheck="false" />
+        <button class="gold" type="submit" id="room-action">Создать партию</button>
+      </form>
+      <div id="invitation" hidden>
+        <input id="invite-link" aria-label="Ссылка для соперника" readonly />
+        <button class="gold" type="button" id="copy-invite">Скопировать ссылку</button>
+        <button type="button" id="share-invite" hidden>Поделиться</button>
+        <button type="button" id="renew-invite">Создать новую ссылку</button>
+      </div>
+      <p id="room-error" role="alert"></p>
+      <button type="button" id="room-back">Назад</button>
+    </dialog>
+    <dialog id="graphics" aria-labelledby="graphics-title">
+      <h2 id="graphics-title">3D временно недоступно</h2>
+      <p>Не удалось запустить WebGL 2. Можно продолжить партию на плоской доске.</p>
+      <button type="button" id="retry">Повторить запуск 3D</button>
+      <form method="dialog"><button>Продолжить в 2D</button></form>
+    </dialog>
+    <dialog id="promotion" aria-labelledby="promotion-title">
+      <h2 id="promotion-title">Превращение пешки</h2>
+      <div class="choices"></div>
+      <form method="dialog"><button>Отмена</button></form>
+    </dialog>
+    <dialog id="journal" aria-labelledby="journal-title">
+      <h2 id="journal-title">Журнал партии</h2>
+      <p id="summary"></p>
+      <ol id="moves"></ol>
+      <button type="button" id="claim" hidden>Заявить ничью</button>
+      <button type="button" id="intended" hidden>Заявить ничью с намеченным ходом</button>
+      <button type="button" id="offer">Предложить ничью</button>
+      <button type="button" id="resign">Сдаться</button>
+      <button type="button" id="restart">Новая партия</button>
+      <button type="button" id="retryMenu" hidden>Включить 3D</button>
+      <button type="button" id="leave-room" hidden>На главный экран</button>
+      <form method="dialog"><button autofocus>К доске</button></form>
+    </dialog>
+    <dialog id="decision" aria-labelledby="question">
+      <h2 id="question"></h2>
+      <p id="detail"></p>
+      <button type="button" id="accept"></button>
+      <button type="button" id="decline" autofocus></button>
+    </dialog>
+    <dialog id="intent" aria-labelledby="intent-title">
+      <h2 id="intent-title">Заявить ничью</h2>
+      <p>Выберите намеченный ход. Партия завершится, фигуры останутся на месте.</p>
+      <div id="claim-options"></div>
+      <form method="dialog"><button autofocus>Отмена</button></form>
+    </dialog>
+  </body>
+</html>
