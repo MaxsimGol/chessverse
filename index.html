@@ -6,14 +6,15 @@
     <meta name="theme-color" content="#102b24" />
     <link rel="icon" type="image/svg+xml" href="./assets/knight.svg" />
     <title>Chessverse · Зачарованный лес</title>
-    <script type="module" crossorigin src="./assets/index-C3JXM-qU.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-core-Ciw2-SQe.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-webgl-8KkbFTM6.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BvmZcw8l.css">
+    <script type="module" crossorigin src="./assets/index-CoYWSELV.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-BvAUwHjb.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-webgl-B0_X6Jqe.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cma6Fr1i.css">
   </head>
   <body>
     <header>
       <h1><img src="./assets/knight.svg" alt="" />Chessverse</h1>
+      <button type="button" id="study-exit" hidden>← К партии</button>
       <div class="tools">
         <button id="history" type="button" aria-label="Меню и журнал партии" title="Меню и журнал партии" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -33,6 +34,18 @@
         </button>
       </div>
     </header>
+    <button id="explore" hidden type="button" aria-expanded="false">Зачарованный лес ↗</button>
+    <button id="academy" type="button" aria-haspopup="dialog" aria-label="Академия" title="Академия">
+      <svg viewBox="0 0 32 28" aria-hidden="true">
+        <path d="M16 12C12 9 7 8 4 8v14q7 0 12 3 5-3 12-3V8q-6 0-12 4v13M1 11v14q7-1 13 1m17-15v14q-7-1-13 1"/>
+        <path fill="currentColor" stroke="none" d="M16 0q1 5 5 5-4 1-5 5-1-4-5-5 4 0 5-5"/>
+      </svg>
+      <span>Академия</span>
+    </button>
+    <div id="forest-controls" hidden>
+      <button type="button" id="light">Фонарь</button>
+      <button type="button" id="reset-view">Вернуть ракурс</button>
+    </div>
     <main>
       <div id="lobby">
         <button id="online" type="button" aria-haspopup="dialog">
@@ -105,6 +118,7 @@
       <button type="button" id="restart">Новая партия</button>
       <button type="button" id="retryMenu" hidden>Включить 3D</button>
       <button type="button" id="leave-room" hidden>На главный экран</button>
+      <a href="?lab=collection" target="_blank" rel="noopener" title="Открыть галерею энтов в новой вкладке">Фигуры и атаки энтов ↗</a>
       <form method="dialog"><button autofocus>К доске</button></form>
     </dialog>
     <dialog id="decision" aria-labelledby="question">

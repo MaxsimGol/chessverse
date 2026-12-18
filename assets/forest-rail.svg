@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 80 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wall">
+      <stop stop-color="#232f27"/><stop offset=".14" stop-color="#4c5744"/>
+      <stop offset=".17" stop-color="#a09769"/><stop offset=".28" stop-color="#747856"/>
+      <stop offset=".76" stop-color="#475841"/><stop offset=".86" stop-color="#788461"/>
+      <stop offset="1" stop-color="#233526"/>
+    </linearGradient>
+    <linearGradient id="stone" x2=".76" y2="1">
+      <stop stop-color="#d9c99a"/><stop offset=".16" stop-color="#969975"/>
+      <stop offset=".42" stop-color="#7f8565"/><stop offset="1" stop-color="#394d3c"/>
+    </linearGradient>
+    <linearGradient id="cut" x1="0" x2="0" y2="1">
+      <stop stop-color="#171e14"/><stop offset=".2" stop-color="#616a49"/>
+      <stop offset=".75" stop-color="#3e503c"/><stop offset="1" stop-color="#152d22"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" x2=".2" y2="1">
+      <stop stop-color="#ffc462"/><stop offset=".16" stop-color="#fff4b1"/>
+      <stop offset=".43" stop-color="#ac6928"/><stop offset=".72" stop-color="#f9c970"/><stop offset="1" stop-color="#885426"/>
+    </linearGradient>
+    <linearGradient id="moss" x1="0" x2=".26" y2="1">
+      <stop stop-color="#9ea83f"/><stop offset=".42" stop-color="#566a25"/>
+      <stop offset="1" stop-color="#1a3418"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="1" y2=".3">
+      <stop stop-color="#b7ca50"/><stop offset=".47" stop-color="#639232"/>
+      <stop offset=".52" stop-color="#335d22"/><stop offset="1" stop-color="#163c19"/>
+    </linearGradient>
+    <radialGradient id="jade" cx=".3" cy=".2" r=".8">
+      <stop stop-color="#e5ff98"/><stop offset=".33" stop-color="#82b844"/>
+      <stop offset=".8" stop-color="#186249"/><stop offset="1" stop-color="#0f3228"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".19" numOctaves="3" seed="7"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.65" intercept="-.37"/>
+        <feFuncG type="linear" slope="1.65" intercept="-.37"/>
+        <feFuncB type="linear" slope="1.65" intercept="-.37"/>
+      </feComponentTransfer>
+      <feBlend in2="SourceGraphic" mode="soft-light"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+
+    <!-- The inlaid branch repeats along the span between stone buttresses. -->
+    <g id="branch" fill="url(#brass)">
+      <path d="M0 0Q-12 14 0 30Q10 17 0 0M-2 43Q-20 36-14 21Q-2 31-2 43M2 43Q21 36 15 21Q3 31 2 43"/>
+      <path d="M0 20V62m0-16Q-18 39-16 24M0 46Q18 39 16 24" fill="none" stroke="url(#brass)" stroke-width="2"/>
+      <path d="M0 51L5 58L0 65L-5 58Z"/>
+    </g>
+    <g id="span">
+      <path d="M29 0H73V158H26L19 153L18 17Z" fill="url(#wall)" stroke="#091d15" stroke-width="2"/>
+      <path d="M26 5L34 1L32 136L25 151ZM65 3H70V154H65Z" fill="url(#stone)"/>
+      <path d="M31 152V19L43 6L64 23V141L49 153Z" fill="url(#cut)" stroke="#a9a678" stroke-width="2"/>
+      <path d="M33 152V19L43 7L64 24V141" fill="none" stroke="#17281c" stroke-width="3"/>
+      <path d="M48 12L61 26V132L48 148L36 130V26Z" stroke="#c1a367" fill="none" opacity=".65"/>
+      <use xlink:href="#branch" transform="translate(48 24) scale(.63 .89)"/>
+      <use xlink:href="#branch" transform="translate(48 135) scale(.63 -.89)"/>
+      <path d="M48 69L55 79L48 89L41 79Z" fill="#3a2f1e" stroke="url(#brass)" stroke-width="2"/>
+      <path d="M19 104L28 98L28 94L40 90M28 94L22 86M21 41L29 46L31 54" fill="none" stroke="#0b1f19" stroke-width="2" opacity=".48"/>
+      <path d="M20 132L25 136L32 131L38 122" fill="none" stroke="#9a9e75" stroke-width="1.5"/>
+    </g>
+    <g id="cap" stroke="#1e281c" stroke-width="1.5">
+      <path d="M13 12L26 1H72L78 9V64L64 78H21L11 68Z" fill="url(#wall)"/>
+      <path d="M12 12L26 1H72L78 9L69 12H24Z" fill="#c6b981"/>
+      <path d="M12 12H69V60L59 69H21L11 61Z" fill="url(#stone)"/>
+      <path d="M11 60L21 68H59L78 55V65L62 78H20L11 68Z" fill="url(#cut)"/>
+      <path d="M22 20L34 12H60L65 18V54L56 63H29L21 56Z" fill="url(#wall)"/>
+      <path d="M27 25L35 17H57L61 22V50L54 58H34L27 51Z" fill="#303f2d" stroke="#baba87"/>
+      <path d="M28 38L44 15L61 38L44 61Z" fill="url(#brass)"/>
+      <path d="M34 38L44 23L55 38L44 54Z" fill="url(#jade)" stroke="#765426"/>
+      <path d="M37 38L44 27L41 37L44 46Z" fill="#c8ed99" stroke="none"/>
+      <path d="M12 67L22 73H60L76 61" stroke="#c7a14d" stroke-width="2" fill="none"/>
+    </g>
+    <path id="blade" d="M0 0C-11 5-9 16 2 24Q13 15 8 3L4 8Z" fill="url(#leaf)" stroke="#112c17" stroke-width="1.2"/>
+    <g id="ivy">
+      <path d="M6 0Q-9 22 2 43T-2 94" fill="none" stroke="#172a12" stroke-width="3"/>
+      <path d="M6 0Q-8 22 3 43T-2 94" fill="none" stroke="#889f37" stroke-width="1.6"/>
+      <use xlink:href="#blade" transform="translate(1 6) rotate(45)"/>
+      <use xlink:href="#blade" transform="translate(-1 15) rotate(-51) scale(.85 1.2)"/>
+      <use xlink:href="#blade" transform="translate(-3 29) rotate(34) scale(1.07)"/>
+      <use xlink:href="#blade" transform="translate(2 40) rotate(-38) scale(.88)"/>
+      <use xlink:href="#blade" transform="translate(4 49) rotate(36) scale(.75)"/>
+      <use xlink:href="#blade" transform="translate(7 64) rotate(-20) scale(.68)"/>
+      <use xlink:href="#blade" transform="translate(3 76) rotate(35) scale(.55)"/>
+      <use xlink:href="#blade" transform="translate(-1 93) rotate(24) scale(.45)"/>
+    </g>
+    <g id="growth">
+      <path d="M2 17Q-1 9 10 6C8 0 16 0 21 3C30-3 31 6 37 3Q49 0 53 12Q42 9 37 22Q30 15 28 32Q22 22 15 35Q17 19 2 24Z" fill="url(#moss)"/>
+      <use xlink:href="#ivy" transform="translate(17 13)"/>
+      <use xlink:href="#ivy" transform="translate(37 10) rotate(-19) scale(.51)"/>
+      <path d="M5 10L12 5L17 7L20 3M24 10L27 8L30 9M41 5L47 7" stroke="#cbd566" stroke-width="2" fill="none" opacity=".7"/>
+    </g>
+  </defs>
+  <g filter="url(#grain)">
+    <path d="M44 26L80 20V888H55L24 873V32Z" fill="#131e16"/>
+    <use xlink:href="#span" y="60"/><use xlink:href="#span" y="213"/>
+    <use xlink:href="#span" transform="translate(0 454) scale(1 -1)"/>
+    <use xlink:href="#span" y="451"/>
+    <use xlink:href="#span" transform="translate(0 681) scale(1 -1)"/>
+    <use xlink:href="#span" transform="translate(0 835) scale(1 -1)"/>
+    <use xlink:href="#cap" x="1" y="217"/><use xlink:href="#cap" y="601"/>
+    <use xlink:href="#cap" transform="translate(-4 409) scale(1.07 1.08)"/>
+    <use xlink:href="#cap" transform="translate(-4 2) scale(1.07 1.09)"/>
+    <use xlink:href="#cap" transform="translate(-5 804) scale(1.08 1.15)"/>
+    <use xlink:href="#growth" x="3" y="2"/>
+    <use xlink:href="#ivy" transform="translate(25 83) rotate(-11) scale(.68)"/>
+    <use xlink:href="#growth" transform="translate(7 209) scale(.68 .83)"/>
+    <use xlink:href="#growth" transform="translate(61 323) scale(-.66 .7)"/>
+    <use xlink:href="#growth" transform="translate(6 468) scale(.82 .92)"/>
+    <use xlink:href="#growth" transform="translate(11 596) scale(.55 .64)"/>
+    <use xlink:href="#growth" transform="translate(63 745) scale(-.78 .7)"/>
+    <use xlink:href="#growth" transform="translate(3 798) scale(.85 .97)"/>
+  </g>
+</svg>
