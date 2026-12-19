@@ -6,10 +6,11 @@
     <meta name="theme-color" content="#102b24" />
     <link rel="icon" type="image/svg+xml" href="./assets/knight.svg" />
     <title>Chessverse · Зачарованный лес</title>
-    <script type="module" crossorigin src="./assets/index-CoYWSELV.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-core-BvAUwHjb.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-webgl-B0_X6Jqe.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Cma6Fr1i.css">
+    <script type="module" crossorigin src="./assets/index-C86TD9uZ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-Cd8VVJR8.js">
+    <link rel="modulepreload" crossorigin href="./assets/three-webgl-AYGsCmD6.js">
+    <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-BrxixPTU.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-NlnqXO70.css">
   </head>
   <body>
     <header>
@@ -35,6 +36,15 @@
       </div>
     </header>
     <button id="explore" hidden type="button" aria-expanded="false">Зачарованный лес ↗</button>
+    <button id="treasures" type="button" aria-haspopup="dialog" title="Сундуки, коллекция и профиль" aria-label="Сундуки, коллекция и профиль">
+      <svg viewBox="0 0 36 32" aria-hidden="true" stroke-linejoin="round" stroke-width="1.6" stroke="currentColor" fill="none">
+        <path d="M2 15v-4q0-7 7-7h18q7 0 7 7v4zM3 16v12h30V16" fill="#266044"/>
+        <path d="M8 15V9q0-5 4-5m16 11V9q0-5-4-5M8 16v12m20-12v12M3 24q4 0 4 4m26-4q-4 0-4 4"/>
+        <path d="M18 10l5 5-1 5-4 3-4-3-1-5Z" fill="#e9bb64"/>
+        <path d="M18 13l2.3 3-2.3 4-2.3-4Z" fill="#0a352b" stroke="none"/>
+      </svg>
+      <span>Сундуки</span><b hidden></b>
+    </button>
     <button id="academy" type="button" aria-haspopup="dialog" aria-label="Академия" title="Академия">
       <svg viewBox="0 0 32 28" aria-hidden="true">
         <path d="M16 12C12 9 7 8 4 8v14q7 0 12 3 5-3 12-3V8q-6 0-12 4v13M1 11v14q7-1 13 1m17-15v14q-7-1-13 1"/>

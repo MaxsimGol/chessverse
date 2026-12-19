@@ -1,0 +1,18 @@
+import{t as e}from"./three-webgl-AYGsCmD6.js";import{D as t,H as n,Mt as r,Rn as i,Wn as a}from"./three-core-Cd8VVJR8.js";import{d as o,u as s}from"./index-C86TD9uZ.js";import{forestFloor as c}from"./pawnView-lmOfx-y6.js";async function l(){document.title=`Энты · Зачарованный лес`;let l=document.createElement(`section`);l.className=`pawn-view collection`;let u=Object.keys(s);l.innerHTML=`
+    <div class="collection-nav">
+      <a href="?lab=board"><img src="./assets/knight.svg" alt="">Chessverse</a>
+      <a href="?lab=board">К доске <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="pawn-title">
+      <span>Зачарованный лес</span>
+      <h1>Энты</h1>
+    </div>
+    <div class="court" aria-label="Открыть фигуру крупным планом">
+      <canvas aria-hidden="true"></canvas>
+      ${u.map(e=>`<a href="?lab=pawn&role=${e}" data-role="${e}"><span>${s[e].label}</span></a>`).join(``)}
+    </div>
+    <div class="court-choice" role="group" aria-label="Сторона">
+      <button type="button" aria-pressed="true">Светлые</button>
+      <button type="button" aria-pressed="false">Тёмные</button>
+    </div>
+    <p role="status">Загружаем фигуры…</p>`,document.body.replaceChildren(l);let d=l.querySelector(`.court`),f=l.querySelector(`p`),p=l.querySelector(`canvas`),m=[...d.querySelectorAll(`a`)],h=[...l.querySelectorAll(`button`)],g=p.getContext(`webgl2`,{alpha:!0,antialias:!0});if(!g){f.textContent=`Для просмотра фигур нужен WebGL 2.`;return}let _=new e({canvas:p,context:g,alpha:!0,antialias:!0});_.setPixelRatio(Math.min(devicePixelRatio,2)),_.shadowMap.enabled=!0,_.shadowMap.type=1;let v=new r(-1,1,1,-1,.1,10);v.position.set(0,1.22,-4),v.lookAt(0,.61,0);let y=new i,b=new t(0xffebc9,2.85);b.position.set(2,3,-3.5),b.castShadow=!0,b.shadow.mapSize.set(512,512),b.shadow.normalBias=.003,Object.assign(b.shadow.camera,{left:-1,right:1,top:1.5,bottom:-1,near:1,far:9}),b.shadow.camera.updateProjectionMatrix();let x=new t(0xc0eeff,3.4);x.position.set(-2,3,2);let S=c(null,[0]);S.scale.set(.27,.48,1),S.material.opacity=.75,y.add(b,x,new n(0xfff7ed,0xe1be97,1.6),S);let C=new Map,w=new URLSearchParams(location.search).get(`side`)===`b`?`b`:`w`,T=!1;function E(){let e=d.getBoundingClientRect();if(e.width&&e.height&&!T){_.setSize(e.width,e.height,!1),_.setScissorTest(!1),_.clear(),_.setScissorTest(!0);for(let[t,n]of m.entries()){let r=u[t],i=C.get(r)?.[w];if(!i)continue;let a=n.getBoundingClientRect(),o=a.width,s=a.height-n.querySelector(`span`).offsetHeight,c=a.left-e.left,l=e.bottom-a.top-s,d=Math.min(o/.96,s/1.5);v.right=o/(2*d),v.left=-v.right,v.bottom=-.75,v.top=v.bottom+s/d,v.updateProjectionMatrix(),_.setViewport(c,l,o,s),_.setScissor(c,l,o,s),i.rotation.y=r===`n`?-.29:.08*(t-2.5),y.add(i),_.render(y,v),i.removeFromParent()}}}function D(e){w=e,l.dataset.side=e;for(let t of m)t.href=`?lab=pawn&role=`+t.dataset.role+(e===`b`?`&side=b`:``);h.forEach((t,n)=>t.setAttribute(`aria-pressed`,String(e===(n?`b`:`w`)))),E()}h[0].onclick=()=>D(`w`),h[1].onclick=()=>D(`b`),D(w);let O=new ResizeObserver(E);O.observe(d),p.addEventListener(`webglcontextlost`,()=>{f.hidden=!1,f.textContent=`Просмотр прерван. Обновите страницу.`}),window.addEventListener(`pagehide`,e=>{if(!e.persisted){T=!0,O.disconnect();for(let{set:e,w:t,b:n}of C.values()){for(let e of[t,n])e.traverse(e=>{e instanceof a&&e.skeleton.dispose()});e.dispose()}S.material.map?.dispose(),S.material.dispose(),S.geometry.dispose(),b.shadow.dispose(),_.dispose()}}),await Promise.all(u.map(async(e,t)=>{try{let t=await o(e);if(T)return t.dispose();C.set(e,{set:t,w:t.create(`w`),b:t.create(`b`)})}catch{m[t].classList.add(`missing`)}})),T||(f.hidden=!0,E(),d.dataset.loaded=String(C.size))}export{l as mountCollection};
