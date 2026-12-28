@@ -6,10 +6,10 @@
     <meta name="theme-color" content="#161b21" />
     <link rel="icon" type="image/svg+xml" href="./assets/knight.svg" />
     <title>Chessverse · Шахматы</title>
-    <script type="module" crossorigin src="./assets/index-DvN4X81O.js"></script>
+    <script type="module" crossorigin src="./assets/index-CPVPBL4q.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/academy-basics-GRjBqpr6.js">
     <link rel="modulepreload" crossorigin href="./assets/academy-advanced-CM9JJDaV.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-ywSR5U-Y.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-m5AySfFY.css">
   </head>
   <body data-location="classic">
     <header>
@@ -108,6 +108,14 @@
           <span>Играть по сети</span>
         </button>
         <button id="menu-new" type="button" hidden>Новая партия по сети</button>
+        <button id="menu-computer" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4.5" y="4.5" width="15" height="15" rx="3"/>
+            <path d="M9 1.5v3m6-3v3m-6 15v3m6-3v3M1.5 9h3m-3 6h3m15-6h3m-3 6h3"/>
+            <rect x="9" y="9" width="6" height="6" rx="1"/>
+          </svg>
+          <span>С компьютером</span>
+        </button>
         <button id="menu-play" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2.5c0-6.7 14-6.7 14 0V20ZM15 3.8a3.5 3.5 0 0 1 0 6.5M17.5 13c3 1 4.5 2.5 4.5 5v2h-2"/></svg>
           <span>На одном экране</span>
@@ -119,6 +127,10 @@
       </nav>
     </section>
     <main>
+      <button id="computer-info" type="button" aria-haspopup="dialog" title="Настройки партии с компьютером" hidden>
+        <span></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg>
+      </button>
       <div id="lobby">
         <button id="online" type="button" aria-haspopup="dialog">
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -150,6 +162,51 @@
         <button id="finish" type="button" hidden>Завершить</button>
       </div>
     </main>
+    <dialog id="computer-dialog" aria-labelledby="computer-title">
+      <div class="computer-heading">
+        <h2 id="computer-title">Игра с компьютером</h2>
+        <button type="button" id="computer-close" aria-label="Закрыть">×</button>
+      </div>
+      <div class="computer-setup">
+        <div class="computer-levels" role="group" aria-labelledby="computer-difficulty">
+          <div class="computer-row">
+            <h3 id="computer-difficulty">Сложность</h3>
+            <strong id="computer-name" aria-live="polite"></strong>
+          </div>
+          <div class="computer-scale">
+            <button type="button" data-level="1">1</button>
+            <button type="button" data-level="2">2</button>
+            <button type="button" data-level="3">3</button>
+            <button type="button" data-level="4">4</button>
+            <button type="button" data-level="5">5</button>
+          </div>
+          <p id="computer-hint"></p>
+        </div>
+        <div class="computer-sides" role="group" aria-labelledby="computer-color">
+          <h3 id="computer-color">Ваш цвет</h3>
+          <div class="computer-scale">
+            <button type="button" data-side="w">
+              <svg class="piece white" aria-hidden="true"><use href="#piece-k"/></svg>Белые
+            </button>
+            <button type="button" data-side="random">
+              <svg class="dice" viewBox="0 0 36 36" aria-hidden="true">
+                <g transform="rotate(-14 18 18)"><rect x="5" y="5" width="26" height="26" rx="5" stroke="currentColor" stroke-width="2" fill="none"/>
+                  <circle cx="12" cy="12" r="2.3"/><circle cx="24" cy="12" r="2.3"/><circle cx="18" cy="18" r="2.3"/><circle cx="12" cy="24" r="2.3"/><circle cx="24" cy="24" r="2.3"/>
+                </g>
+              </svg>Случайно
+            </button>
+            <button type="button" data-side="b">
+              <svg class="piece black" aria-hidden="true"><use href="#piece-k"/></svg>Чёрные
+            </button>
+          </div>
+        </div>
+      </div>
+      <p id="computer-warning" hidden>Текущая партия с компьютером будет заменена. Начать заново?</p>
+      <div class="computer-buttons">
+        <button id="computer-start" type="button">Начать партию</button>
+        <button id="computer-cancel" type="button" hidden>К партии</button>
+      </div>
+    </dialog>
     <dialog id="room-dialog" aria-labelledby="room-title" aria-describedby="room-note">
       <div class="room-emblem" aria-hidden="true"><img src="./assets/knight.svg" alt=""/></div>
       <h2 id="room-title">Игра по ссылке</h2>
