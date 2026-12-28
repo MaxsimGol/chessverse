@@ -3,20 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#102b24" />
+    <meta name="theme-color" content="#161b21" />
     <link rel="icon" type="image/svg+xml" href="./assets/knight.svg" />
-    <title>Chessverse · Зачарованный лес</title>
-    <script type="module" crossorigin src="./assets/index-C80sIc2a.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-core-Cd8VVJR8.js">
-    <link rel="modulepreload" crossorigin href="./assets/three-webgl-AYGsCmD6.js">
-    <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-BrxixPTU.js">
+    <title>Chessverse · Шахматы</title>
+    <script type="module" crossorigin src="./assets/index-DvN4X81O.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/academy-basics-GRjBqpr6.js">
     <link rel="modulepreload" crossorigin href="./assets/academy-advanced-CM9JJDaV.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-NlnqXO70.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-ywSR5U-Y.css">
   </head>
-  <body>
+  <body data-location="classic">
     <header>
-      <h1><img src="./assets/knight.svg" alt="" />Chessverse</h1>
+      <h1>
+        <button id="home" type="button" title="Главное меню и оформление" aria-label="Главное меню и оформление">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+          <span>Chessverse</span>
+        </button>
+      </h1>
       <button type="button" id="study-exit" hidden>← К партии</button>
       <div class="tools">
         <button id="history" type="button" aria-label="Меню и журнал партии" title="Меню и журнал партии" aria-haspopup="dialog">
@@ -58,6 +60,64 @@
       <button type="button" id="light">Фонарь</button>
       <button type="button" id="reset-view">Вернуть ракурс</button>
     </div>
+    <section id="start-menu" aria-label="Главное меню" hidden>
+      <div class="menu-brand"><img src="./assets/knight.svg" alt=""/>Chessverse</div>
+      <div class="menu-options">
+        <div role="group" aria-labelledby="locations-title">
+          <h2 id="locations-title">Локация</h2>
+          <button id="menu-classic" type="button" aria-pressed="true">
+            <svg class="swatch" viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="2" y="2" width="36" height="36" rx="4" fill="#9f7554"/>
+              <path fill="#eed5ac" d="M2 14V6q0-4 4-4h8v12h12V2h8q4 0 4 4v8H26v12h12v8q0 4-4 4h-8V26H14v12H6q-4 0-4-4v-8h12V14Z"/>
+              <rect x="2" y="2" width="36" height="36" rx="4" stroke="#e9c693" fill="none"/>
+            </svg>
+            Классика
+          </button>
+          <button id="menu-forest" type="button" aria-pressed="false">
+            <svg class="swatch" viewBox="0 0 40 40" aria-hidden="true">
+              <circle fill="#354e42" cx="20" cy="20" r="19"/>
+              <circle fill="#f9d997" cx="25" cy="12" r="7"/>
+              <path fill="#91b291" d="M11 3 4 18h3L1 28h8v6h4v-6h8L15 18h3Z"/>
+              <path fill="#427254" d="M31 12 25 23h2l-5 10h16l-5-10h3Z"/>
+              <path fill="#15362d" stroke="#82aa7e" d="m21 9-7 14h3l-7 12h9v4h4v-4h9l-7-12h3Z"/>
+            </svg>
+            Зачарованный лес
+          </button>
+        </div>
+        <div role="group" aria-labelledby="pieces-title">
+          <h2 id="pieces-title">Фигуры</h2>
+          <button id="menu-staunton" type="button" aria-pressed="true">
+            <svg class="swatch piece white" aria-hidden="true"><use href="#piece-n"/></svg>
+            Классические
+          </button>
+          <button id="menu-ents" type="button" aria-pressed="false">
+            <svg class="swatch" viewBox="0 0 40 40" aria-hidden="true">
+              <path fill="#a77343" stroke="#f2ca89" stroke-linejoin="round" d="M17 13 11 4l1 8-7-2 8 8-3 7 5-3-3 9 6 5 2 3 3-4 6-5-2-9 5 4-3-9 7-7-8 3 2-8-7 9Z"/>
+              <path fill="#503b28" d="m13 18 7 3 7-3-2 10-5 8-5-9Z"/>
+              <path fill="#9edc67" d="M4 10Q4 5 1 4q9-1 9 7M15 11Q13 3 22 0q2 8-7 11M22 11q0-8 8-9-1 6-8 9M30 12q4-8 10-5-2 7-10 5"/>
+              <path fill="#ffe693" d="m12 19 7 3q-3 4-7-3m16 0-7 3q3 4 7-3"/>
+              <path stroke="#d39c63" stroke-linejoin="round" d="m15 25 4 7 1-9 2 9 4-7-6 3Z"/>
+            </svg>
+            Энты
+          </button>
+        </div>
+      </div>
+      <div class="menu-actions">
+        <button id="menu-online" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M3 12h18M12 2.5c-5.6 5-5.6 14 0 19 5.6-5 5.6-14 0-19Z"/></svg>
+          <span>Играть по сети</span>
+        </button>
+        <button id="menu-new" type="button" hidden>Новая партия по сети</button>
+        <button id="menu-play" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2.5c0-6.7 14-6.7 14 0V20ZM15 3.8a3.5 3.5 0 0 1 0 6.5M17.5 13c3 1 4.5 2.5 4.5 5v2h-2"/></svg>
+          <span>На одном экране</span>
+        </button>
+      </div>
+      <nav class="menu-links" aria-label="Обучение и профиль">
+        <button id="menu-academy" type="button">Академия</button>
+        <button id="menu-collection" type="button">Коллекция и профиль<b hidden></b></button>
+      </nav>
+    </section>
     <main>
       <div id="lobby">
         <button id="online" type="button" aria-haspopup="dialog">
@@ -97,6 +157,7 @@
       <form id="room-form">
         <label for="player-name">Ваше имя</label>
         <input id="player-name" maxlength="24" required autocomplete="nickname" spellcheck="false" />
+        <button type="button" id="room-style">Локация и фигуры</button>
         <button class="gold" type="submit" id="room-action">Создать партию</button>
       </form>
       <div id="invitation" hidden>

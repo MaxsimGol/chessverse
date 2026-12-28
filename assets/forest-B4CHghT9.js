@@ -1,0 +1,6 @@
+import{An as e,C as t,at as n,ot as r,wt as i}from"./three-core-Cd8VVJR8.js";function a(){let i=new Uint8ClampedArray(262144),a=new Float32Array(65536),o=3759,s=()=>(o=Math.imul(1664525,o)+0x3c6ef35f>>>0,o/4294967296-.5),c=e=>e*e*(3-2*e);for(let e=4;e<=256;e*=2){let t=Float32Array.from({length:e*e},s),n=256/e,r=(4/e)**.5;for(let i=0;i<256;i++){let o=Math.floor(i/n),s=o*e,l=(o+1)%e*e,u=c(i/n-o);for(let o=0;o<256;o++){let d=Math.floor(o/n),f=c(o/n-d),p=(d+1)%e,m=t[s+d]*(1-f)+t[s+p]*f,h=t[l+d]*(1-f)+t[l+p]*f,g=i*256+o;a[g]=a[g]+r*(m*(1-u)+h*u)}}}for(let e=0;e<a.length;e++){let t=a[e],n=235+38*t+s()*18,r=23*Math.max(0,1-Math.abs(t+.33)*20);i.fill(n-r,e*4,e*4+3),i[e*4+3]=255}let l=new t(new Uint8Array(i.buffer),256,256);return l.wrapS=l.wrapT=e,l.generateMipmaps=!0,l.minFilter=r,l.magFilter=n,l.needsUpdate=!0,l}function o(){let e=new i({map:a(),roughness:.78});return e.onBeforeCompile=e=>{e.vertexShader=e.vertexShader.replace(`#include <uv_vertex>`,`
+      #include <uv_vertex>
+      #if defined(USE_MAP) && defined(USE_INSTANCING)
+        vMapUv = (position.xz + instanceMatrix[3].xz) * 0.25;
+      #endif
+    `)},e}export{o as t};
